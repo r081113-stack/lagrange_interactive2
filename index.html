@@ -4,9 +4,9 @@
 <title>ラグランジュの未定乗数法 — 等高線と制約条件</title>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#fff;--fg:#1c1c28;--mut:#666;--blue:#1a237e;--red:#e53935;--card:#f4f5fa}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15161c;--fg:#e8e8f0;--mut:#9a9aaa;--blue:#8c9eff;--red:#ff6b64;--card:#22232c}}
-:root[data-theme="dark"]{--bg:#15161c;--fg:#e8e8f0;--mut:#9a9aaa;--blue:#8c9eff;--red:#ff6b64;--card:#22232c}
+--bg:#fff;--fg:#1c1c28;--mut:#666;--blue:#1a237e;--red:#e53935;--card:#f4f5fa;--btn-bg:#fff;--btn-bd:#c5cae9;--btn-hover:#e8eaf6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15161c;--fg:#e8e8f0;--mut:#9a9aaa;--blue:#8c9eff;--red:#ff6b64;--card:#22232c;--btn-bg:#2b2d3a;--btn-bd:#454a66;--btn-hover:#343748}}
+:root[data-theme="dark"]{--bg:#15161c;--fg:#e8e8f0;--mut:#9a9aaa;--blue:#8c9eff;--red:#ff6b64;--card:#22232c;--btn-bg:#2b2d3a;--btn-bd:#454a66;--btn-hover:#343748}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;line-height:1.6}
 main{max-width:720px;margin:0 auto;padding:16px}
@@ -17,6 +17,9 @@ svg{width:100%;height:auto;max-width:100%;display:block;background:var(--bg)}
 input[type=range]{flex:1;min-width:160px}
 #msg{font-weight:600;min-height:1.6em}
 .b{color:var(--blue)}.r{color:var(--red)}
+.doc-link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:8px 14px;border-radius:8px;
+border:1px solid var(--btn-bd);background:var(--btn-bg);color:var(--fg);text-decoration:none;font-size:.9rem;font-weight:600;transition:background .15s}
+.doc-link:hover{background:var(--btn-hover)}
 </style></head><body><main>
 <h1>ラグランジュの未定乗数法：等高線と制約条件</h1>
 <svg id="s" viewBox="0 0 620 620" role="img" aria-label="等高線と制約曲線"></svg>
@@ -25,8 +28,9 @@ input[type=range]{flex:1;min-width:160px}
 <label><input id="nv" type="checkbox" checked> 等高線上の法線ベクトル(f<sub>x</sub>, f<sub>y</sub>) の向きを表示</label>
 <div id="msg"></div>
 <div style="color:var(--mut);font-size:.9rem">
-<span class="b">青</span>: fの勾配ベクトル(f<sub>x</sub>, f<sub>y</sub>)(等高線に垂直) 　 <span class="r">赤</span>: gの勾配ベクトル(g<sub>x</sub>, g<sub>y</sub>)(束縛曲線に垂直)．
+<span class="b">青</span>: fの勾配ベクトル(f<sub>x</sub>, f<sub>y</sub>)(等高線に垂直)   <span class="r">赤</span>: gの勾配ベクトル(g<sub>x</sub>, g<sub>y</sub>)(束縛曲線に垂直)．
 スライダーを左右に操作して点を動かし，2本の矢印が平行になる位置(=制約曲線が等高線に接する点)を探してみよう．</div>
+<a class="doc-link" href="%E3%80%90%E7%AC%AC8%E5%9B%9E%E3%83%BB%E3%83%A9%E3%82%B0%E3%83%A9%E3%83%B3%E3%82%B8%E3%83%A5%E3%81%AE%E6%9C%AA%E5%AE%9A%E4%B9%97%E6%95%B0%E6%B3%95%EF%BC%88%E5%AE%9A%E7%90%868.1.1%EF%BC%89%E3%80%91%E3%83%A9%E3%82%B0%E3%83%A9%E3%83%B3%E3%82%B8%E3%83%A5%E3%81%AE%E6%9C%AA%E5%AE%9A%E4%B9%97%E6%95%B0%E6%B3%95%E3%81%AB%E5%AF%BE%E3%81%99%E3%82%8B%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%A9%E3%82%AF%E3%83%86%E3%82%A3%E3%83%96%E3%81%AA3D%E3%83%A2%E3%83%87%E3%83%AB%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6.pdf" target="_blank" rel="noopener noreferrer">補助資料：ラグランジュの未定乗数法（定理8.1.1）に対するインタラクティブな3Dモデルについて・説明とリンク</a>
 </div>
 <script>
 const NS="http://www.w3.org/2000/svg",S=document.getElementById("s"),X=x=>50+x*90,Y=y=>570-y*90;
